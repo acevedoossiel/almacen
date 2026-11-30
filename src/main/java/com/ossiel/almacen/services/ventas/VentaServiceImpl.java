@@ -1,9 +1,6 @@
 package com.ossiel.almacen.services.ventas;
 
-import com.ossiel.almacen.dto.ventas.DetalleVentaRequest;
-import com.ossiel.almacen.dto.ventas.ReporteVentasSucursalResponse;
-import com.ossiel.almacen.dto.ventas.VentaRequest;
-import com.ossiel.almacen.dto.ventas.VentaResponse;
+import com.ossiel.almacen.dto.ventas.*;
 import com.ossiel.almacen.entities.DetalleVenta;
 import com.ossiel.almacen.entities.Producto;
 import com.ossiel.almacen.entities.Sucursal;
@@ -12,6 +9,7 @@ import com.ossiel.almacen.enums.EstadoVenta;
 import com.ossiel.almacen.exceptions.RecursoNoEncontradoException;
 import com.ossiel.almacen.mappers.DetalleVentaMapper;
 import com.ossiel.almacen.mappers.VentaMapper;
+import com.ossiel.almacen.repositories.DetalleVentaRepository;
 import com.ossiel.almacen.repositories.ProductoRepository;
 import com.ossiel.almacen.repositories.SucursalRepository;
 import com.ossiel.almacen.repositories.VentaRepository;
@@ -35,6 +33,7 @@ public class VentaServiceImpl implements VentaService {
     private final ProductoRepository productoRepository;
     private final VentaMapper ventaMapper;
     private final DetalleVentaMapper detalleVentaMapper;
+    private final DetalleVentaRepository detalleVentaRepository;
 
     @Override
     @Transactional(readOnly = true)
@@ -139,5 +138,14 @@ public class VentaServiceImpl implements VentaService {
     public List<ReporteVentasSucursalResponse> obtenerReportePorSucursal() {
         log.info("Generando reporte de ventas por sucursal");
         return ventaRepository.obtenerReporteVentasPorSucursal();
+    }
+    
+    @Override
+    @Transactional(readOnly = true)
+    public List<DetalleVentaResponse> listarDetallesVenta() {
+        log.info("Listando detalles de venta");
+        return detalleVentaRepository.findAll().stream()
+                .map(detalleVentaMapper::entidadAResponse)
+                .toList();
     }
 }
