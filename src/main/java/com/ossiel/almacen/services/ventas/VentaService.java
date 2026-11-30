@@ -1,9 +1,6 @@
 package com.ossiel.almacen.services.ventas;
 
-import com.ossiel.almacen.dto.ventas.DetalleVentaRequest;
-import com.ossiel.almacen.dto.ventas.ReporteVentasSucursalResponse;
-import com.ossiel.almacen.dto.ventas.VentaRequest;
-import com.ossiel.almacen.dto.ventas.VentaResponse;
+import com.ossiel.almacen.dto.ventas.*;
 
 import java.util.List;
 
@@ -19,4 +16,6 @@ public interface VentaService {
     List<VentaResponse> listarCanceladas();
 
     List<ReporteVentasSucursalResponse> obtenerReportePorSucursal();
+
+    List<DetalleVentaResponse> listarDetallesVenta();
 }

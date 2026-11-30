@@ -37,7 +37,6 @@ public class  VentaController {
     ) {
         return ResponseEntity.ok(ventaService.listar(id, null));
     }
-
     @GetMapping("/canceladas")
     @Operation(summary = "Listar ventas canceladas", description = "Retorna el histórico de ventas en estado CANCELADA")
     @ApiResponse(responseCode = "200", description = "Listado de ventas canceladas")
